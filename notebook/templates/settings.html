@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Settings - NotesKeeper{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto;">
+    <h1 style="font-size: 2rem; font-weight: 700; margin-bottom: 2rem;">
+        <i class="fas fa-cog"></i> Settings
+    </h1>
+
+    <div class="card">
+        <h2 style="margin-bottom: 1.5rem;">Appearance</h2>
+        
+        <form method="POST" action="{{ url_for('settings') }}">
+            <div class="form-group">
+                <label class="form-label">Theme</label>
+                <div style="display: flex; gap: 1rem;">
+                    <label style="flex: 1; cursor: pointer;">
+                        <input type="radio" name="theme" value="light" {% if session.get('theme', 'light') == 'light' %}checked{% endif %} style="display: none;">
+                        <div style="padding: 1.5rem; border: 3px solid {% if session.get('theme', 'light') == 'light' %}var(--accent){% else %}var(--border-color){% endif %}; border-radius: 12px; text-align: center; background: #ffffff; color: #2d3748; transition: all 0.3s;">
+                            <i class="fas fa-sun" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                            <div style="font-weight: 600;">Light Mode</div>
+                            <div style="font-size: 0.875rem; color: #718096;">Bright and clean</div>
+                        </div>
+                    </label>
+                    
+                    <label style="flex: 1; cursor: pointer;">
+                        <input type="radio" name="theme" value="dark" {% if session.get('theme') == 'dark' %}checked{% endif %} style="display: none;">
+                        <div style="padding: 1.5rem; border: 3px solid {% if session.get('theme') == 'dark' %}var(--accent){% else %}var(--border-color){% endif %}; border-radius: 12px; text-align: center; background: #1a202c; color: #f7fafc; transition: all 0.3s;">
+                            <i class="fas fa-moon" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                            <div style="font-weight: 600;">Dark Mode</div>
+                            <div style="font-size: 0.875rem; color: #cbd5e0;">Easy on eyes</div>
+                        </div>
+                    </label>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i> Save Settings
+            </button>
+        </form>
+    </div>
+
+    <div class="card mt-3">
+        <h2 style="margin-bottom: 1.5rem;">Account Information</h2>
+        <div style="display: grid; gap: 1rem;">
+            <div>
+                <strong>Name:</strong> {{ session.get('user_name') }}
+            </div>
+            <div>
+                <strong>Email:</strong> Connected
+            </div>
+        </div>
+    </div>
+
+    <div class="card mt-3" style="border: 2px solid #ef4444;">
+        <h2 style="margin-bottom: 1.5rem; color: #ef4444;">
+            <i class="fas fa-exclamation-triangle"></i> Danger Zone
+        </h2>
+        <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+            Be careful! These actions cannot be undone.
+        </p>
+        <button class="btn btn-danger" onclick="alert('Account deletion feature coming soon!')">
+            <i class="fas fa-trash"></i> Delete Account
+        </button>
+    </div>
+</div>
+
+<script>
+    // Update theme selection visual feedback
+    document.querySelectorAll('input[name="theme"]').forEach(input => {
+        input.addEventListener('change', function() {
+            document.querySelectorAll('input[name="theme"]').forEach(inp => {
+                const div = inp.nextElementSibling;
+                if (inp.checked) {
+                    div.style.borderColor = 'var(--accent)';
+                } else {
+                    div.style.borderColor = 'var(--border-color)';
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}
